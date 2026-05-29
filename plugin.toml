@@ -1,0 +1,76 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-shortcut"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Shortcut stories subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-shortcut"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "shortcut.story/list",
+  "shortcut.story/get",
+  "shortcut.story/schema",
+  "shortcut.story/create",
+  "shortcut.story/update",
+  "shortcut.story/status",
+  "health/check",
+]
+subject_kinds = ["shortcut.story"]
+
+[[env]]
+key = "SHORTCUT_TOKEN"
+description = "Shortcut API token. SHORTCUT_API_TOKEN is accepted as an alias."
+required = true
+sensitive = true
+
+[[env]]
+key = "SHORTCUT_BASE_URL"
+description = "Shortcut API base URL. Defaults to 'https://api.app.shortcut.com/api/v3'."
+required = false
+
+[[env]]
+key = "SHORTCUT_WORKFLOW_STATE_ID"
+description = "Default workflow state id used for story creation."
+required = false
+
+[[env]]
+key = "SHORTCUT_PROJECT_ID"
+description = "Fallback project id used for story creation when no workflow state id is configured."
+required = false
+
+[[env]]
+key = "SHORTCUT_READY_STATE_ID"
+description = "Workflow state id for Animus ready."
+required = false
+
+[[env]]
+key = "SHORTCUT_IN_PROGRESS_STATE_ID"
+description = "Workflow state id for Animus in-progress."
+required = false
+
+[[env]]
+key = "SHORTCUT_BLOCKED_STATE_ID"
+description = "Workflow state id for Animus blocked."
+required = false
+
+[[env]]
+key = "SHORTCUT_DONE_STATE_ID"
+description = "Workflow state id for Animus done."
+required = false
+
+[[env]]
+key = "SHORTCUT_CANCELLED_STATE_ID"
+description = "Workflow state id for Animus cancelled."
+required = false
